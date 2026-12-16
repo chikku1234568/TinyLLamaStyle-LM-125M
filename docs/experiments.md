@@ -18,7 +18,7 @@ A technical experiment log tracking design choices, verified metrics, evaluation
 | 6. HF Export | Done | `LlamaForCausalLM` export + `1e-5` logit parity (`artifacts/hf_export/`) |
 | 7. Custom KV Cache | Done | Exact greedy match against no-cache & `HF generate` (`tests/test_export_and_kv.py`) |
 | 8a. Full SFT (`smol-smoltalk`) | Done | `1,968` steps (`63,019` chats) on RTX 4090 in `26.9m` (`~$0.49`), assistant PPL `12.28 -> 5.35` (`artifacts/hf_sft/`) |
-| 8b. DPO (`UltraFeedback`) | Done | `800` steps (`51,262` pairs) on RTX 4090 in `28.9m` (`~$0.72`), preference acc `47.5% -> 65.2%` (`artifacts/hf_dpo/`) |
+| 8b. DPO (`UltraFeedback`) | Done | `800` steps (`51,262` pairs) on RTX 4090 in `28.9m` (`~$0.72`), implicit reward acc `47.5% -> 65.2%` (`artifacts/hf_dpo/`) |
 | 9. Evals (`lm-eval`) | Base, SFT & DPO Done | Full Base → SFT → DPO comparison below (`artifacts/eval_*.json`) |
 | 10. Serving & Benchmarks | Done | vLLM RTX 4090 peak **`29,266.2 tok/s`** (`c=64`, `0.99ms` warm ITL); local Ollama CPU `93.4 tok/s` / RTX 3060 `483.0 tok/s` |
 
@@ -106,7 +106,7 @@ A technical experiment log tracking design choices, verified metrics, evaluation
   * **GPU:** `1x NVIDIA GeForce RTX 4090` (`24 GB`, RunPod Secure Cloud `EUR-IS-2`, `$0.89/hr`, Pod `ncr427vrc0onmv`, terminated cleanly after download)
   * **Data:** `51,262` train pairs / `1,000` val pairs (`train_prefs` / `test_prefs`), `1` epoch, `global_batch_seqs = 64` (`micro_batch_size = 4` pairs = `8` sequences concatenated, `grad_accum = 16`), `800` steps, `41.06M` tokens seen (`15.9 GB` peak VRAM)
   * **Wall-clock time:** `1,733.1 s` (`~28.9 min`, including `451.0 s` reference log-prob precompute)
-  * **Held-out Preference Metrics:** `val_loss`: `0.6941` → **`0.6277`**, **preference accuracy (`chosen > rejected`):** `47.5%` → **`65.2%`**, **implicit reward margin:** `-0.0013` → **`+0.2494`**
+  * **Held-out Implicit Reward Metrics:** `val_loss`: `0.6941` → **`0.6277`**, **DPO implicit reward accuracy ($\beta(\log \pi_\theta - \log \pi_{\text{ref}})$ higher for chosen than rejected):** `47.5%` → **`65.2%`** (note: internal reward ranking vs. frozen SFT reference, not an external judge win rate), **implicit reward margin:** `-0.0013` → **`+0.2494`**
   * **Artifacts saved locally:** `artifacts/hf_dpo/`, `artifacts/dpo/dpo_log.jsonl`, `dpo_dashboard.png`, `chat_samples.json`, `dpo_summary.json`
 
 ### Base → SFT → DPO Evaluation Comparison (`eval.py` on local RTX 3060 `float16`)
@@ -126,12 +126,16 @@ A technical experiment log tracking design choices, verified metrics, evaluation
 | `smol-smoltalk` Assistant `val_loss` (`500` chats) | `2.5049` | **`1.6759`** | `1.6820` | SFT learned chat style cleanly |
 | `smol-smoltalk` Assistant `val_ppl` | `12.24` | **`5.34`** | `5.38` | **2.29× lower** chat perplexity |
 | `UltraFeedback` Per-Token Margin (`len_norm`) | `+0.0435` | `+0.0267` | **`+0.0612`** | **2.29× higher** vs SFT |
-| `UltraFeedback` Length-Norm Pref Acc (`1000` pairs) | `50.10%` | `49.20%` | **`50.70%`** | Plus **`65.2%`** DPO ref-relative win-rate |
-| `truthfulqa_mc2` (`817` Qs) | `42.41%` | `41.18%` | `41.18%` | Preserved after DPO |
-| `ifeval` Prompt Strict Acc (`541` prompts) | `9.24%` | `11.09%` | **`11.83%`** | **+28% relative** Base → DPO |
-| `ifeval` Instruction Strict Acc | `20.38%` | `22.30%` | **`25.06%`** | **+4.68 pts (+23% rel)** Base → DPO |
-| `ifeval` Prompt Loose Acc | `9.61%` | **`13.86%`** | **`13.86%`** | **+44% relative** Base → SFT/DPO |
+| `UltraFeedback` Length-Norm Pref Acc (`1000` pairs) | `50.10%` | `49.20%` | **`50.70%`** | Plus **`65.2%`** DPO implicit reward accuracy (policy vs. ref) |
+| `truthfulqa_mc2` (`817` Qs) | `42.41%` | `41.18%` | `41.18%` | Within ~±3.4 pt 95% CI |
+| `ifeval` Prompt Strict Acc (`541` prompts) | `9.24%` | `11.09%` | **`11.83%`** | +2.59 pts (within ~±2.8 pt 95% CI) |
+| `ifeval` Instruction Strict Acc | `20.38%` | `22.30%` | **`25.06%`** | **+4.68 pts** Base → DPO (SFT → DPO +2.76 pts within ~±3–4 pt 95% CI) |
+| `ifeval` Prompt Loose Acc | `9.61%` | **`13.86%`** | **`13.86%`** | **+4.25 pts (+44% rel)** Base → SFT/DPO |
 | `ifeval` Instruction Loose Acc | `20.74%` | `25.78%` | **`27.46%`** | **+6.72 pts (+32% rel)** Base → DPO |
+
+### Statistical & Practical Limitations
+* **Sampling noise at eval scale:** 95% binomial intervals are ~`±3–4` pts on `IFEval` (`541` prompts, `~834` instructions), ~`±0.9` pts on `HellaSwag` (`10,042` items), and ~`±2.0–2.2` pts on `ARC-Easy` / `PIQA`. Base → DPO `IFEval` improvements (`+4.68` strict / `+6.72` loose instructions) clear noise, whereas SFT → DPO (`+2.76` strict) and `±0.2` pt `HellaSwag` fluctuations are within noise.
+* **Model capacity (`125M` / `2B` tokens) & greedy failure modes:** In `artifacts/bench_vllm.json`, greedy decoding emits `"Gravity is a fundamental force that acts between two objects, causing them to move in a straight line."` and loops; `artifacts/dpo/chat_samples.json` shows syntax-valid but factually wrong Python (`def is_even(n): return n ** 2`). Alignment also adds a `+4.25` FineWeb-Edu `val_ppl` tax (`24.95 → 29.20`).
 
 ---
 
