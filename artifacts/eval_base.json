@@ -1,0 +1,22 @@
+{
+  "model_dir": "C:\\Users\\Srikar\\OneDrive - hyderabad.bits-pilani.ac.in\\Desktop\\tiny-llama\\artifacts\\hf_export",
+  "device": "cuda:0",
+  "dtype": "float16",
+  "val_tokens_evaluated": 262144,
+  "val_loss": 3.2169,
+  "val_ppl": 24.95,
+  "benchmarks": {
+    "hellaswag": {
+      "acc,none": 0.2877,
+      "acc_norm,none": 0.3104
+    },
+    "arc_easy": {
+      "acc,none": 0.5122,
+      "acc_norm,none": 0.463
+    },
+    "piqa": {
+      "acc,none": 0.6208,
+      "acc_norm,none": 0.6175
+    }
+  }
+}

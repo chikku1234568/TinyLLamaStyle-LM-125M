@@ -1,0 +1,22 @@
+{
+  "model_dir": "artifacts\\hf_dpo",
+  "device": "cuda:0",
+  "dtype": "float16",
+  "val_tokens_evaluated": 262144,
+  "val_loss": 3.3743,
+  "val_ppl": 29.2,
+  "benchmarks": {
+    "hellaswag": {
+      "acc,none": 0.2928,
+      "acc_norm,none": 0.3122
+    },
+    "arc_easy": {
+      "acc,none": 0.508,
+      "acc_norm,none": 0.4621
+    },
+    "piqa": {
+      "acc,none": 0.6202,
+      "acc_norm,none": 0.6126
+    }
+  }
+}

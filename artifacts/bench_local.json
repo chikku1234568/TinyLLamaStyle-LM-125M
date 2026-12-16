@@ -1,0 +1,93 @@
+{
+  "model": "tinyllama-dpo",
+  "gguf": "artifacts/tinyllama-dpo-f16.gguf",
+  "max_tokens": 128,
+  "modes": {
+    "ollama_cpu": {
+      "label": "ollama_cpu",
+      "num_gpu": 0,
+      "warmup_ttft_ms": 21.36,
+      "concurrency_sweep": [
+        {
+          "concurrency": 1,
+          "requests": 8,
+          "wall_sec": 10.962,
+          "total_output_tokens": 1024,
+          "throughput_tok_per_sec": 93.4,
+          "req_per_sec": 0.73,
+          "ttft_ms_p50": 25.95,
+          "ttft_ms_p95": 30.04,
+          "itl_ms_mean": 10.5,
+          "itl_ms_p95": 11.38
+        },
+        {
+          "concurrency": 4,
+          "requests": 8,
+          "wall_sec": 11.019,
+          "total_output_tokens": 1024,
+          "throughput_tok_per_sec": 92.9,
+          "req_per_sec": 0.73,
+          "ttft_ms_p50": 4049.48,
+          "ttft_ms_p95": 4345.11,
+          "itl_ms_mean": 10.6,
+          "itl_ms_p95": 12.51
+        },
+        {
+          "concurrency": 8,
+          "requests": 16,
+          "wall_sec": 21.781,
+          "total_output_tokens": 2048,
+          "throughput_tok_per_sec": 94.0,
+          "req_per_sec": 0.73,
+          "ttft_ms_p50": 9210.02,
+          "ttft_ms_p95": 9750.73,
+          "itl_ms_mean": 10.48,
+          "itl_ms_p95": 11.03
+        }
+      ]
+    },
+    "ollama_rtx3060": {
+      "label": "ollama_rtx3060",
+      "num_gpu": 99,
+      "warmup_ttft_ms": 3984.01,
+      "concurrency_sweep": [
+        {
+          "concurrency": 1,
+          "requests": 8,
+          "wall_sec": 2.16,
+          "total_output_tokens": 1024,
+          "throughput_tok_per_sec": 474.0,
+          "req_per_sec": 3.7,
+          "ttft_ms_p50": 19.81,
+          "ttft_ms_p95": 24.86,
+          "itl_ms_mean": 1.96,
+          "itl_ms_p95": 1.97
+        },
+        {
+          "concurrency": 4,
+          "requests": 8,
+          "wall_sec": 2.12,
+          "total_output_tokens": 1024,
+          "throughput_tok_per_sec": 483.0,
+          "req_per_sec": 3.77,
+          "ttft_ms_p50": 801.69,
+          "ttft_ms_p95": 809.89,
+          "itl_ms_mean": 1.99,
+          "itl_ms_p95": 2.06
+        },
+        {
+          "concurrency": 8,
+          "requests": 16,
+          "wall_sec": 4.242,
+          "total_output_tokens": 2048,
+          "throughput_tok_per_sec": 482.8,
+          "req_per_sec": 3.77,
+          "ttft_ms_p50": 1841.36,
+          "ttft_ms_p95": 1872.76,
+          "itl_ms_mean": 1.99,
+          "itl_ms_p95": 2.02
+        }
+      ]
+    }
+  }
+}

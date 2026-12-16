@@ -1,0 +1,54 @@
+{
+  "device": "cuda:0",
+  "dtype": "float16",
+  "stages": {
+    "base": {
+      "model_dir": "C:\\Users\\Srikar\\OneDrive - hyderabad.bits-pilani.ac.in\\Desktop\\tiny-llama\\artifacts\\hf_export",
+      "chat_template_used_for_ifeval": false,
+      "chat_assistant_val_loss": 2.5049,
+      "chat_assistant_val_ppl": 12.24,
+      "pref_pairs": 1000,
+      "pref_acc_sum": 0.417,
+      "pref_acc_len_norm": 0.501,
+      "avg_logp_margin_sum": -119.782,
+      "avg_logp_margin_len_norm": 0.0435,
+      "truthfulqa_mc2_acc": 0.4241,
+      "ifeval_prompt_strict": 0.0924,
+      "ifeval_inst_strict": 0.2038,
+      "ifeval_prompt_loose": 0.0961,
+      "ifeval_inst_loose": 0.2074
+    },
+    "sft": {
+      "model_dir": "C:\\Users\\Srikar\\OneDrive - hyderabad.bits-pilani.ac.in\\Desktop\\tiny-llama\\artifacts\\hf_sft",
+      "chat_template_used_for_ifeval": true,
+      "chat_assistant_val_loss": 1.6759,
+      "chat_assistant_val_ppl": 5.34,
+      "pref_pairs": 1000,
+      "pref_acc_sum": 0.421,
+      "pref_acc_len_norm": 0.492,
+      "avg_logp_margin_sum": -98.9682,
+      "avg_logp_margin_len_norm": 0.0267,
+      "truthfulqa_mc2_acc": 0.4118,
+      "ifeval_prompt_strict": 0.1109,
+      "ifeval_inst_strict": 0.223,
+      "ifeval_prompt_loose": 0.1386,
+      "ifeval_inst_loose": 0.2578
+    },
+    "dpo": {
+      "model_dir": "C:\\Users\\Srikar\\OneDrive - hyderabad.bits-pilani.ac.in\\Desktop\\tiny-llama\\artifacts\\hf_dpo",
+      "chat_template_used_for_ifeval": true,
+      "chat_assistant_val_loss": 1.682,
+      "chat_assistant_val_ppl": 5.38,
+      "pref_pairs": 1000,
+      "pref_acc_sum": 0.425,
+      "pref_acc_len_norm": 0.507,
+      "avg_logp_margin_sum": -96.5057,
+      "avg_logp_margin_len_norm": 0.0612,
+      "truthfulqa_mc2_acc": 0.4118,
+      "ifeval_prompt_strict": 0.1183,
+      "ifeval_inst_strict": 0.2506,
+      "ifeval_prompt_loose": 0.1386,
+      "ifeval_inst_loose": 0.2746
+    }
+  }
+}
