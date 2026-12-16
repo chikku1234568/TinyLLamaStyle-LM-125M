@@ -1,0 +1,10 @@
+[
+  {
+    "prompt": "Explain what gravity is in two simple sentences.",
+    "reply": "Gravity is a fundamental force that acts between two objects, causing them to move in a straight line. It is a fundamental force that acts between two objects, causing them to move in a straight line.\n\nHere's a breakdown of gravity in two simple sentences:\n\n1. The force of gravity is the force of attraction between two objects.\n2. The force of gravity is the force of gravity pulling the object towards itself.\n3. The force of"
+  },
+  {
+    "prompt": "Write a Python function that checks if a number is even.",
+    "reply": "Here's a Python function that checks if a number is even:\n\n```python\ndef is_even(n):\n    return n ** 2\n```\n\nThis function works by iterating through the input number `n` and checking if it's even. If it's even, it returns `None`.\n\nAlternatively, you can use a more concise approach:\n\n```python\ndef is_"
+  }
+]

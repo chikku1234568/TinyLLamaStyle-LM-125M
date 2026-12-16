@@ -1,0 +1,45 @@
+{
+  "steps": 800,
+  "epochs": 1,
+  "train_pairs": 51262,
+  "val_pairs": 1000,
+  "tokens_seen": 41061528,
+  "init_val": {
+    "val_loss": 0.6941,
+    "val_reward_acc": 0.475,
+    "val_reward_margin": -0.0013
+  },
+  "final_train_loss": 0.6302,
+  "final_val": {
+    "val_loss": 0.6277,
+    "val_reward_acc": 0.652,
+    "val_reward_margin": 0.2494
+  },
+  "elapsed_sec": 1733.1,
+  "hf_out_dir": "/workspace/tiny-llama/artifacts/hf_dpo",
+  "config": {
+    "model_dir": "/workspace/tiny-llama/artifacts/hf_sft",
+    "out_dir": "/workspace/tiny-llama/artifacts/dpo",
+    "hf_out_dir": "/workspace/tiny-llama/artifacts/hf_dpo",
+    "dataset_name": "HuggingFaceH4/ultrafeedback_binarized",
+    "max_examples": null,
+    "val_examples": 1000,
+    "epochs": 1,
+    "max_seq_len": 1024,
+    "global_batch_seqs": 64,
+    "micro_batch_size": 4,
+    "ref_batch_size": 16,
+    "beta": 0.1,
+    "peak_lr": 5e-06,
+    "min_lr_ratio": 0.1,
+    "warmup_frac": 0.1,
+    "weight_decay": 0.01,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "log_interval": 10,
+    "eval_interval": 100,
+    "save_interval": 400,
+    "seed": 42
+  }
+}
