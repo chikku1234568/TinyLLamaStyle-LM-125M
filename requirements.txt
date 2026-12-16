@@ -1,0 +1,17 @@
+torch
+transformers
+datasets
+tokenizers
+numpy
+regex
+matplotlib
+pytest
+lm-eval
+accelerate
+aiohttp
+langdetect
+immutabledict
+nltk
+gguf
+sentencepiece
+protobuf

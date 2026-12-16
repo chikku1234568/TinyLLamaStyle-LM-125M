@@ -1,0 +1,50 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Private / personal notes & working drafts (never push publicly)
+PERSONAL_NOTES.md
+*.local.md
+ANTIGRAVITY_BRIEF_*.md
+DESIGN.md
+WRITEUP.md
+
+# Datasets & large binary artifacts (weights, checkpoints, shards, GGUF)
+data/fineweb_edu_full/
+artifacts/*
+!artifacts/tokenizer_report.json
+!artifacts/eval_base.json
+!artifacts/eval_sft.json
+!artifacts/eval_dpo.json
+!artifacts/eval_post.json
+!artifacts/bench_vllm.json
+!artifacts/bench_local.json
+!artifacts/Modelfile
+!artifacts/checkpoints/
+artifacts/checkpoints/*
+!artifacts/checkpoints/training_dashboard.png
+!artifacts/sft/
+artifacts/sft/*
+!artifacts/sft/sft_dashboard.png
+!artifacts/sft/sft_summary.json
+!artifacts/sft/chat_samples.json
+!artifacts/dpo/
+artifacts/dpo/*
+!artifacts/dpo/dpo_dashboard.png
+!artifacts/dpo/dpo_summary.json
+!artifacts/dpo/chat_samples.json
+!artifacts/shards/
+artifacts/shards/*
+!artifacts/shards/meta.json
