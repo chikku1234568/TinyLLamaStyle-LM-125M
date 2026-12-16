@@ -24,7 +24,18 @@ A complete **125M-parameter Llama-style language model** built from scratch end 
 * **Full DPO (`HuggingFaceH4/ultrafeedback_binarized`, RTX 4090):** `800` steps (`51,262` pairs, 1 epoch, precomputed ref log-probs) in `28.9m` (`~$0.72`), raising held-out preference accuracy **`47.5% → 65.2%`**.
 * **Total Cloud Compute Cost:** **`~$11.35`** across pretraining, SFT, DPO, and vLLM benchmarking.
 
-### Base → SFT → DPO Benchmarks
+### Pretraining & Post-Training Curves
+
+#### Pretraining (1x H100 80GB SXM — `3,800` steps / `1.992B` tokens)
+![Pretraining Dashboard](artifacts/checkpoints/training_dashboard.png)
+
+#### Full SFT (`HuggingFaceTB/smol-smoltalk`) & DPO (`UltraFeedback`)
+![SFT Dashboard](artifacts/sft/sft_dashboard.png)
+![DPO Dashboard](artifacts/dpo/dpo_dashboard.png)
+
+### Evaluation Progression: Base → SFT → DPO
+
+![Evaluation Dashboard](artifacts/eval_dashboard.png)
 
 | Benchmark | Base | SFT | DPO |
 | :--- | ---: | ---: | ---: |
@@ -37,6 +48,8 @@ A complete **125M-parameter Llama-style language model** built from scratch end 
 | `piqa` (`acc` / `acc_norm`) | `62.08%` / `61.75%` | `61.75%` / `60.72%` | `62.02%` / `61.26%` |
 
 ### Serving & Inference Throughput (DPO Model, `128` output tokens)
+
+![Serving Dashboard](artifacts/serving_dashboard.png)
 
 | Backend | Hardware | Concurrency | TTFT (p50) | ITL (mean) | Total Throughput |
 | :--- | :--- | ---: | ---: | ---: | ---: |

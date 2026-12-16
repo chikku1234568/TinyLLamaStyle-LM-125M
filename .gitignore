@@ -24,6 +24,7 @@ WRITEUP.md
 # Datasets & large binary artifacts (weights, checkpoints, shards, GGUF)
 data/fineweb_edu_full/
 artifacts/*
+!artifacts/*.png
 !artifacts/tokenizer_report.json
 !artifacts/eval_base.json
 !artifacts/eval_sft.json
