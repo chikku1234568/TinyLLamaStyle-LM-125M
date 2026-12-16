@@ -37,27 +37,30 @@ A complete **125M-parameter Llama-style language model** built from scratch end 
 
 ![Evaluation Dashboard](artifacts/eval_dashboard.png)
 
-| Benchmark | Base | SFT | DPO |
-| :--- | ---: | ---: | ---: |
-| `smol-smoltalk` Assistant PPL (`500` chats) | `12.24` | **`5.34`** | `5.38` |
-| `ifeval` Instruction Strict Acc (`541` prompts) | `20.38%` | `22.30%` | **`25.06%`** |
-| `ifeval` Prompt Loose Acc (`541` prompts) | `9.61%` | **`13.86%`** | **`13.86%`** |
-| `truthfulqa_mc2` (`817` questions) | `42.41%` | `41.18%` | `41.18%` |
-| `hellaswag` (`acc` / `acc_norm`) | `28.77%` / `31.04%` | `29.29%` / `31.28%` | `29.28%` / `31.22%` |
-| `arc_easy` (`acc` / `acc_norm`) | `51.22%` / `46.30%` | `50.55%` / `46.00%` | `50.80%` / `46.21%` |
-| `piqa` (`acc` / `acc_norm`) | `62.08%` / `61.75%` | `61.75%` / `60.72%` | `62.02%` / `61.26%` |
+| Benchmark | Base | SFT | DPO | Base → DPO | Interpretation |
+| :--- | ---: | ---: | ---: | ---: | :--- |
+| **Chat Assistant PPL** (`smol-smoltalk`, ↓) | 12.24 | **5.34** | 5.38 | **-6.86 (2.28×)** | Assistant-token perplexity halves after SFT; DPO preserves chat fluency. |
+| **IFEval Instruction Strict** (541 prompts, ↑) | 20.38% | 22.30% | **25.06%** | **+4.68 pts (+23%)** | Verifiable formatting compliance rises monotonically across Base → SFT → DPO. |
+| **IFEval Instruction Loose** (541 prompts, ↑) | 20.74% | 25.78% | **27.46%** | **+6.72 pts (+32%)** | Relaxed instruction following gains strongly from SFT and tightens further with DPO. |
+| **IFEval Prompt Loose** (541 prompts, ↑) | 9.61% | **13.86%** | **13.86%** | **+4.25 pts (+44%)** | Full-prompt pass rate jumps once ChatML turns and `<\|im_end\|>` stopping are learned. |
+| **UltraFeedback Margin** (len-norm, ↑) | +0.0435 | +0.0267 | **+0.0612** | **2.29× vs. SFT** | Per-token preference gap (plus 47.5% → **65.2%** ref-relative win-rate) favors chosen replies. |
+| **FineWeb-Edu Val PPL** (262k toks, ↓) | **24.95** | 29.19 | 29.20 | +4.25 | Expected "alignment tax": shifting to chat style slightly lowers raw web-prose likelihood. |
+| **TruthfulQA MC2** (817 Qs, ↑) | **42.41%** | 41.18% | 41.18% | -1.23 pts | Truthfulness stays stable; bounded by 125M / 2B pretraining factual capacity. |
+| **HellaSwag** (`acc_norm`, ↑) | 31.04% | **31.28%** | 31.22% | +0.18 pts | Clears 25% random baseline with zero commonsense degradation after post-training. |
+| **ARC-Easy** (`acc`, ↑) | **51.22%** | 50.55% | 50.80% | -0.42 pts | Base science QA preserved; DPO recovers part of the minor SFT dip. |
+| **PIQA** (`acc`, ↑) | **62.08%** | 61.75% | 62.02% | -0.06 pts | Physical intuition preserved intact across both SFT and DPO. |
 
-### Serving & Inference Throughput (DPO Model, `128` output tokens)
+### Serving & Inference Throughput (DPO Model, 128 output tokens)
 
 ![Serving Dashboard](artifacts/serving_dashboard.png)
 
-| Backend | Hardware | Concurrency | TTFT (p50) | ITL (mean) | Total Throughput |
+| Backend | Hardware | Concurrency | TTFT (p50) | ITL (mean) | Output Throughput |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| **vLLM `0.35.0`** (`bf16`) | RTX 4090 (24 GB) | `1` | `7.85 ms` | `0.99 ms` | **`957.2 tok/s`** |
-| **vLLM `0.35.0`** (`bf16`) | RTX 4090 (24 GB) | `16` | `20.30 ms` | `1.35 ms` | **`10,587.4 tok/s`** |
-| **vLLM `0.35.0`** (`bf16`) | RTX 4090 (24 GB) | `64` | `59.61 ms` | `1.70 ms` | **`29,266.2 tok/s`** |
-| **Ollama `0.40.22`** (`F16` GGUF) | RTX 3060 Laptop (6 GB) | `1` / `4` | `19.81 ms` / `801.7 ms` | `1.96 ms` | `474.0` / `483.0 tok/s` |
-| **Ollama `0.40.22`** (`F16` GGUF) | Ryzen 9 5900HX (CPU) | `1` / `4` | `25.95 ms` / `4,049.5 ms` | `10.50 ms` | `93.4` / `92.9 tok/s` |
+| **vLLM 0.35.0** (`bf16`) | RTX 4090 (24 GB) | 1 | 7.85 ms | 0.99 ms | **957.2 tok/s** |
+| **vLLM 0.35.0** (`bf16`) | RTX 4090 (24 GB) | 16 | 20.30 ms | 1.35 ms | **10,587.4 tok/s** |
+| **vLLM 0.35.0** (`bf16`) | RTX 4090 (24 GB) | 64 | 59.61 ms | 1.70 ms | **29,266.2 tok/s** |
+| **Ollama 0.40.22** (`F16` GGUF) | RTX 3060 Laptop (6 GB) | 1 / 4 | 19.81 ms / 801.7 ms | 1.96 ms | 474.0 / 483.0 tok/s |
+| **Ollama 0.40.22** (`F16` GGUF) | Ryzen 9 5900HX (CPU) | 1 / 4 | 25.95 ms / 4,049.5 ms | 10.50 ms | 93.4 / 92.9 tok/s |
 
 ---
 
